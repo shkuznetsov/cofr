@@ -1,0 +1,11 @@
+# Go / no-go for a need. Evaluated by the FRR into the certificate; never read by runners.
+cofr: 0
+
+policies:
+  develop:
+    require: [readme-accuracy]     # a standard: every gate it declares must have a "done" result
+    block: [critical]
+
+  main:
+    require: [readme-accuracy]     # a single gate can be named instead: readme-accuracy/review
+    block: [critical, important]

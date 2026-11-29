@@ -1,0 +1,62 @@
+{
+  "cofr": 0,
+  "subject": "sha256:d1ce49ce64b22da30de60cd5e5433fc8e507714cea46068a5f528df7e812c874",
+  "issued": {
+    "by": "my-laptop",
+    "at": "2026-11-29T18:05:00Z"
+  },
+  "policies": "sha256:cac41a23cd63138d6e148fd652057feb63c68bf46e4a0a3cac7fdae06d4d8048",
+  "standards": {
+    "readme-accuracy": {
+      "digest": "sha256:7f9a613efecdccca84379355c53a64362036ba8d4a8eff87da1ab476f67de5f4",
+      "gates": {
+        "review": {
+          "status": "done",
+          "result": "sha256:030a568eb48c33535718e2c6c4cfa1ebff16dbc778d2af73e800e8863f1f0177",
+          "by": {
+            "runner": "my-laptop",
+            "agent": "claude-opus-5-5"
+          },
+          "at": "2026-11-29T18:01:40Z"
+        }
+      }
+    }
+  },
+  "findings": [
+    {
+      "standard": "readme-accuracy",
+      "gate": "review",
+      "rule": "RA2",
+      "severity": "important",
+      "file": "README.md",
+      "line": 16,
+      "summary": "The --total option is not documented in the README",
+      "detail": "wc.py line 16 adds --total. The options table lists only -l/--lines and -w/--words."
+    },
+    {
+      "standard": "readme-accuracy",
+      "gate": "review",
+      "rule": "RA4",
+      "severity": "minor",
+      "file": "README.md",
+      "line": 5,
+      "summary": "The README does not say which Python version is needed"
+    }
+  ],
+  "summary": {
+    "critical": 0,
+    "important": 1,
+    "minor": 1
+  },
+  "outcome": {
+    "develop": {
+      "result": "go"
+    },
+    "main": {
+      "result": "no-go",
+      "because": [
+        "readme-accuracy/review RA2 (important): The --total option is not documented in the README"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# The certifiable files (#32). The runner copies exactly these into an empty folder.
+# policies.yaml and results/ are left out on purpose: changing a policy or adding
+# a result must not change the digest.
+cofr: 0
+
+include:
+  - wc.py
+  - README.md
+  - .cofr/bundle.yaml
+  - .cofr/standards.yaml

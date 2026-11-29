@@ -1,0 +1,11 @@
+# The runner's own, per-machine configuration. Never in a repository or a standard.
+# Says which handlers this runner has and how they reach their tools.
+cofr: 0
+
+name: my-laptop                          # recorded in every result this runner writes
+
+handlers:
+  agent-skill:
+    command: claude -p --output-format text   # the real program, not a shell alias (decision #5)
+    reviewer: claude-opus-5-5                 # recorded in the result
+    timeout_min: 30

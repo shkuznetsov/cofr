@@ -1,0 +1,6 @@
+# The standards this project is certified against. Nothing else (#28).
+cofr: 0
+
+standards:
+  readme-accuracy:
+    from: ../readme-accuracy      # a neighbouring folder; local for now, so no digest pinned
