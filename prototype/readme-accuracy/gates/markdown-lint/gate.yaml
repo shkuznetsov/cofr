@@ -1,0 +1,11 @@
+# Gate "markdown-lint": a deterministic tool the standard brings with it.
+type: command
+covers: [RA5]
+
+needs:
+  tools: ["node>=20", npm]             # the runner checks these before anything runs
+
+# Both run in the runner's scratch copy of this folder, through sh.
+setup:
+  - npm ci --ignore-scripts
+run: node to-findings.mjs              # runs markdownlint, writes findings to $COFR_FINDINGS

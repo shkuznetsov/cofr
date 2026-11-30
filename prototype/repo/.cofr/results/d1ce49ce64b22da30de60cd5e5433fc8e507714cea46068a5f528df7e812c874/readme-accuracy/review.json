@@ -1,16 +1,42 @@
 {
   "cofr": 0,
   "subject": "sha256:d1ce49ce64b22da30de60cd5e5433fc8e507714cea46068a5f528df7e812c874",
-  "standard": "readme-accuracy@sha256:7f9a613efecdccca84379355c53a64362036ba8d4a8eff87da1ab476f67de5f4",
+  "standard": "readme-accuracy@sha256:cb8fe166272ee928deb544b84a0817031670f497ac9008d642f38dc3d2b10d9d",
   "gate": "review",
-  "by": { "runner": "my-laptop", "agent": "claude-opus-5-5" },
+  "by": {
+    "runner": "my-laptop",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5"
+  },
   "at": "2026-11-29T18:01:40Z",
   "status": "done",
+  "selftest": {
+    "standard": "readme-accuracy@sha256:cb8fe166272ee928deb544b84a0817031670f497ac9008d642f38dc3d2b10d9d",
+    "gate": "review",
+    "by": {
+      "runner": "my-laptop",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5"
+    },
+    "at": "2026-11-29T17:58:10Z",
+    "expected": 4,
+    "missed": 0,
+    "extra": 1,
+    "result": "pass"
+  },
   "findings": [
-    { "rule": "RA2", "file": "README.md", "line": 16,
+    {
+      "rule": "RA2",
+      "file": "README.md",
+      "line": 16,
       "summary": "The --total option is not documented in the README",
-      "detail": "wc.py line 16 adds --total. The options table lists only -l/--lines and -w/--words." },
-    { "rule": "RA4", "file": "README.md", "line": 5,
-      "summary": "The README does not say which Python version is needed" }
+      "detail": "wc.py line 16 adds --total. The options table lists only -l/--lines and -w/--words."
+    },
+    {
+      "rule": "RA4",
+      "file": "README.md",
+      "line": 5,
+      "summary": "The README does not say which Python version is needed"
+    }
   ]
 }

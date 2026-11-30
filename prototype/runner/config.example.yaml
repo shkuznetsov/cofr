@@ -1,11 +1,33 @@
 # The runner's own, per-machine configuration. Never in a repository or a standard.
-# Says which handlers this runner has and how they reach their tools.
+# Says which handlers this runner has, how they reach their tools, and which needs it can meet.
 cofr: 0
 
 name: my-laptop                          # recorded in every result this runner writes
+selftest_log: ~/.cofr/selftest.log       # the runner's own record of passed and failed self-tests
 
 handlers:
   agent-skill:
-    command: claude -p --output-format text   # the real program, not a shell alias (decision #5)
-    reviewer: claude-opus-5-5                 # recorded in the result
     timeout_min: 30
+    agents:                                   # in order of preference: the first that can do what a gate needs runs it
+      - name: claude-code                     # --agent <name> picks one for a run
+        driver: cli
+        command: claude -p --output-format text   # the real program, not a shell alias (decision #5)
+        model: claude-opus-5-5                    # recorded in the result
+        can: [read, exec]
+      - name: openrouter
+        driver: api                               # cofr's own small agent loop, OpenAI-compatible API
+        base_url: https://openrouter.ai/api/v1
+        model: <a model id>
+        key: { from-env: OPENROUTER_API_KEY }
+        can: [read]
+  command:
+    shell: sh                                 # Git Bash or WSL on Windows
+    timeout_min: 20
+  # no manual handler: this runner skips manual gates
+
+# Tools a gate may need are looked up on the PATH (node --version, npm --version, ...).
+# Values for gates' other needs. Secrets are read from the environment or a secret store,
+# never written here in clear, and never copied into a result or a log.
+needs:
+  SONAR_HOST: https://sonar.example.com
+  SONAR_TOKEN: { from-env: SONAR_TOKEN }

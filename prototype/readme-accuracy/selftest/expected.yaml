@@ -1,0 +1,23 @@
+# The self-test: what every gate of this standard must find in files/.
+# A runner runs each gate on files/ exactly as on real files before it first uses
+# this version of the standard, and again whenever its setup for a gate changes.
+#
+# Planted in files/README.md:
+#   RA1  the example prints "Hello, Ada!", not "Hello Ada"
+#   RA2  --shout is not documented
+#   RA3  --quiet is documented but does not exist
+#   RA4  no Python version
+#   RA5  the example's code block has no language
+#
+# A finding matches if its rule and file match; wording and line need not.
+# Findings beyond these are allowed and recorded.
+cofr: 0
+
+gates:
+  review:
+    - { rule: RA1, file: README.md }
+    - { rule: RA2, file: README.md }
+    - { rule: RA3, file: README.md }
+    - { rule: RA4, file: README.md }
+  markdown-lint:
+    - { rule: RA5, file: README.md }

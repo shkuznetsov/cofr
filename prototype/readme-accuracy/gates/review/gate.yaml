@@ -1,0 +1,6 @@
+# Gate "review": an AI agent reads the README and the code.
+type: agent-skill                  # the runner needs a handler for this type
+covers: [RA1, RA2, RA3, RA4]       # rules this gate checks; RA5 is left to markdown-lint
+skill: SKILL.md                    # what to check and how; the output format is the runner's (see runner/)
+needs:
+  agent: [read, exec]              # RA1 means trying the examples: the agent must be able to run commands

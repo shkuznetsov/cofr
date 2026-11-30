@@ -1,19 +1,9 @@
 # A standard is a rulebook plus one or more gates (#21, #30).
-# The type belongs to the gate, not the standard.
+#
+# Conventions, so nothing here repeats what the folders already say:
+#   rulebook/README.md   the rulebook's entry point; its front matter is the rule index (id -> severity)
+#   gates/<id>/gate.yaml one folder per gate; the folder name is the gate's id
+#   selftest/            required: files with planted defects, and what each gate must find in them
 cofr: 0
 name: readme-accuracy              # suggested key in a project's standards.yaml
-version: 0.1.0
-
-rulebook: rulebook/                # what an agent reads to write a matching README in the first place
-
-rules:                             # machine-readable index of the rulebook: id -> severity
-  RA1: critical                    # examples work as shown
-  RA2: important                   # every option is documented
-  RA3: important                   # nothing documented that does not exist
-  RA4: minor                       # how to run it
-
-gates:
-  review:
-    type: agent-skill              # a label; the runner needs a handler for it
-    skill: gate/SKILL.md           # the instructions the agent runs
-    # more gates later, e.g. a "shell" gate that runs the README's examples
+version: 0.3.0

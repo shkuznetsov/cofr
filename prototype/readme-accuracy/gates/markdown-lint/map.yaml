@@ -1,0 +1,3 @@
+# markdownlint rule ids -> readme-accuracy rules.
+# Every tool finding must map to a rule in the rulebook index, or the gate's result is an error.
+"*": RA5                           # every markdownlint rule is RA5

@@ -1,0 +1,63 @@
+{
+  "cofr": 0,
+  "subject": "sha256:d1ce49ce64b22da30de60cd5e5433fc8e507714cea46068a5f528df7e812c874",
+  "standard": "readme-accuracy@sha256:cb8fe166272ee928deb544b84a0817031670f497ac9008d642f38dc3d2b10d9d",
+  "gate": "markdown-lint",
+  "by": {
+    "runner": "my-laptop",
+    "tool": "markdownlint-cli2 0.24.2"
+  },
+  "at": "2026-11-30T11:20:41Z",
+  "status": "done",
+  "selftest": {
+    "standard": "readme-accuracy@sha256:cb8fe166272ee928deb544b84a0817031670f497ac9008d642f38dc3d2b10d9d",
+    "gate": "markdown-lint",
+    "by": {
+      "runner": "my-laptop",
+      "tool": "markdownlint-cli2 0.24.2"
+    },
+    "at": "2026-11-30T11:19:02Z",
+    "expected": 1,
+    "missed": 0,
+    "extra": 0,
+    "result": "pass"
+  },
+  "findings": [
+    {
+      "rule": "RA5",
+      "summary": "MD040: Fenced code blocks should have a language specified, Context: \"```\"",
+      "file": "README.md",
+      "line": 7
+    },
+    {
+      "rule": "RA5",
+      "summary": "MD060: Table column style, Table pipe is missing space to the right for style \"compact\"",
+      "file": "README.md",
+      "line": 14
+    },
+    {
+      "rule": "RA5",
+      "summary": "MD060: Table column style, Table pipe is missing space to the left for style \"compact\"",
+      "file": "README.md",
+      "line": 14
+    },
+    {
+      "rule": "RA5",
+      "summary": "MD060: Table column style, Table pipe is missing space to the right for style \"compact\"",
+      "file": "README.md",
+      "line": 14
+    },
+    {
+      "rule": "RA5",
+      "summary": "MD060: Table column style, Table pipe is missing space to the left for style \"compact\"",
+      "file": "README.md",
+      "line": 14
+    },
+    {
+      "rule": "RA5",
+      "summary": "MD040: Fenced code blocks should have a language specified, Context: \"```\"",
+      "file": "README.md",
+      "line": 20
+    }
+  ]
+}

@@ -3,21 +3,39 @@
   "subject": "sha256:d1ce49ce64b22da30de60cd5e5433fc8e507714cea46068a5f528df7e812c874",
   "issued": {
     "by": "my-laptop",
-    "at": "2026-11-29T18:05:00Z"
+    "at": "2026-11-30T11:21:00Z"
   },
   "policies": "sha256:cac41a23cd63138d6e148fd652057feb63c68bf46e4a0a3cac7fdae06d4d8048",
   "standards": {
     "readme-accuracy": {
-      "digest": "sha256:7f9a613efecdccca84379355c53a64362036ba8d4a8eff87da1ab476f67de5f4",
+      "digest": "sha256:cb8fe166272ee928deb544b84a0817031670f497ac9008d642f38dc3d2b10d9d",
       "gates": {
         "review": {
           "status": "done",
-          "result": "sha256:030a568eb48c33535718e2c6c4cfa1ebff16dbc778d2af73e800e8863f1f0177",
+          "result": "sha256:a6a699966854415eb7a2bc19141c1677d8b3e5791c3f4b156786b649345320ae",
           "by": {
             "runner": "my-laptop",
-            "agent": "claude-opus-5-5"
+            "agent": "claude-code",
+            "model": "claude-opus-5-5"
           },
-          "at": "2026-11-29T18:01:40Z"
+          "at": "2026-11-29T18:01:40Z",
+          "selftest": {
+            "at": "2026-11-29T17:58:10Z",
+            "result": "pass"
+          }
+        },
+        "markdown-lint": {
+          "status": "done",
+          "result": "sha256:e5cafaacc9708b9181ab1e84db1b64207270da4394b752f108c52b9e6854228b",
+          "by": {
+            "runner": "my-laptop",
+            "tool": "markdownlint-cli2 0.24.2"
+          },
+          "at": "2026-11-30T11:20:41Z",
+          "selftest": {
+            "at": "2026-11-30T11:19:02Z",
+            "result": "pass"
+          }
         }
       }
     }
@@ -41,12 +59,66 @@
       "file": "README.md",
       "line": 5,
       "summary": "The README does not say which Python version is needed"
+    },
+    {
+      "standard": "readme-accuracy",
+      "gate": "markdown-lint",
+      "rule": "RA5",
+      "severity": "minor",
+      "file": "README.md",
+      "line": 7,
+      "summary": "MD040: Fenced code blocks should have a language specified, Context: \"```\""
+    },
+    {
+      "standard": "readme-accuracy",
+      "gate": "markdown-lint",
+      "rule": "RA5",
+      "severity": "minor",
+      "file": "README.md",
+      "line": 14,
+      "summary": "MD060: Table column style, Table pipe is missing space to the right for style \"compact\""
+    },
+    {
+      "standard": "readme-accuracy",
+      "gate": "markdown-lint",
+      "rule": "RA5",
+      "severity": "minor",
+      "file": "README.md",
+      "line": 14,
+      "summary": "MD060: Table column style, Table pipe is missing space to the left for style \"compact\""
+    },
+    {
+      "standard": "readme-accuracy",
+      "gate": "markdown-lint",
+      "rule": "RA5",
+      "severity": "minor",
+      "file": "README.md",
+      "line": 14,
+      "summary": "MD060: Table column style, Table pipe is missing space to the right for style \"compact\""
+    },
+    {
+      "standard": "readme-accuracy",
+      "gate": "markdown-lint",
+      "rule": "RA5",
+      "severity": "minor",
+      "file": "README.md",
+      "line": 14,
+      "summary": "MD060: Table column style, Table pipe is missing space to the left for style \"compact\""
+    },
+    {
+      "standard": "readme-accuracy",
+      "gate": "markdown-lint",
+      "rule": "RA5",
+      "severity": "minor",
+      "file": "README.md",
+      "line": 20,
+      "summary": "MD040: Fenced code blocks should have a language specified, Context: \"```\""
     }
   ],
   "summary": {
     "critical": 0,
     "important": 1,
-    "minor": 1
+    "minor": 7
   },
   "outcome": {
     "develop": {
