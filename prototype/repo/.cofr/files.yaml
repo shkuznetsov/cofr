@@ -6,5 +6,5 @@ cofr: 0
 include:
   - wc.py
   - README.md
-  - .cofr/bundle.yaml
+  - .cofr/files.yaml
   - .cofr/standards.yaml

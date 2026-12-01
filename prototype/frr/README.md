@@ -10,7 +10,7 @@ The same three locations as the [runner](../runner/README.md#three-locations), w
 
 ## Inputs
 
-* The certifiable files (`--files`), and `bundle.yaml` from `--config`.
+* The certifiable files (`--files`), and `files.yaml` from `--config`.
 * `standards.yaml` from `--config`, and each standard it points to: the gate list (`gates/*/gate.yaml`) and the rule index (`rulebook/README.md`).
 * `policies.yaml` from `--config`.
 * The gate results under `<out>/<digest>/`.

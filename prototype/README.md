@@ -9,7 +9,7 @@ prototype/
     README.md                  its README, with planted defects
     .cofr/                     the default --config location
       standards.yaml           which standards apply: readme-accuracy, from ../readme-accuracy
-      bundle.yaml              which files are certified
+      files.yaml              which files are certified
       policies.yaml            go / no-go for develop and main (not certified)
       results/                 the default --out location
         <digest>/              one folder per certified content

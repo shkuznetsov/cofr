@@ -11,7 +11,7 @@ cofr run --files <path> [--config <path>] [--out <path>] [--standard readme-accu
 | Option | What | Default |
 |---|---|---|
 | `--files` | the files to certify, e.g. a checkout of the source branch | the current folder |
-| `--config` | the folder with `standards.yaml`, `bundle.yaml` and `policies.yaml`, e.g. `.cofr/` in a checkout of the target branch, or a company's own repository | `<files>/.cofr` |
+| `--config` | the folder with `standards.yaml`, `files.yaml` and `policies.yaml`, e.g. `.cofr/` in a checkout of the target branch, or a company's own repository | `<files>/.cofr` |
 | `--out` | where results and certificates go | `<files>/.cofr/results` |
 
 Everything in one repository is only the simplest case. To certify a branch against its target's rules: check out the target once for `--config` and the branch once for `--files`. The bundle list comes with the config, so a branch cannot leave out the files it would rather not have checked.
@@ -24,7 +24,7 @@ With no `--standard`, the runner runs every gate whose type it has a handler for
 
 ## Steps
 
-1. **Read the bundle list** from `<config>/bundle.yaml`. Expand the patterns against `<files>` into a sorted list. A listed file that does not exist is an error.
+1. **Read the bundle list** from `<config>/files.yaml`. Expand the patterns against `<files>` into a sorted list. A listed file that does not exist is an error.
 2. **Compute the digest** (see "Digest" below) and write the manifest to `<out>/<digest>/files.txt`, if not there yet.
 3. **Copy the bundle** into a new empty folder. Nothing else: no `.git`, no results, no policies.
 4. **Read the standards list** from `<config>/standards.yaml`. Fetch each standard. Compute its digest the same way, over every file in its folder. Read its rule index from `rulebook/README.md`, and its gates from `gates/*/gate.yaml`.
